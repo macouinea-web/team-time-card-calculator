@@ -38,7 +38,7 @@ rows.forEach((r,i)=>{
 let [a,b,c,out,note]=r;out.textContent='–';note.textContent='';
 if(empty(r))return;
 let s=parse(a.value.trim()),e=parse(b.value.trim()),rest=c.value.trim(),duration=(e-s+1440)%1440;
-let err=s<0||e<0?'Enter both times, e.g. 09:00 and 17:30.':!duration?'Start and end must differ.':!/^\d*$/.test(rest)||Number(rest)>=duration?'Break must be 0 to '+(duration-1)+' minutes.':i*1440+s<last?'Overlaps the previous night by '+(last-i*1440-s)+' min.':'';
+let err=s<0||e<0?'Enter both times, e.g. 09:00 and 17:30.':!duration?'Start and end must differ.':!/^\d*$/.test(rest)||Number(rest)>=duration?'Break must be 0 to '+(duration-1)+' minutes.':i*1440+s<last?'Overlaps the previous night by '+Math.min(duration,last-i*1440-s)+' min.':'';
 if(err){note.textContent=days[i]+' — '+err;bad=true;return}
 last=i*1440+s+duration;sum+=duration-Number(rest);out.textContent=fmt(duration-rest)+(s>e?' +1':'')
 });
