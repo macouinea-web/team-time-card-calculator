@@ -74,11 +74,20 @@ el('printwk').onclick=()=>window.print();update()
  const q=new URLSearchParams(location.search);
  const single=k=>q.getAll(k).length===1?q.get(k):null;
  const campaign=single('utm_campaign');
- if(single('utm_source')!=='pinterest'||single('utm_medium')!=='organic'||!['night_shift','lunch_decimal'].includes(campaign))return;
+ const pin=single('utm_source')==='pinterest'&&single('utm_medium')==='organic'&&['night_shift','lunch_decimal'].includes(campaign);
+ let source='pinterest',name=campaign;
+ if(!pin){
+  if(location.search||!document.referrer)return;
+  const origin=new URL(document.referrer).origin;
+  if(origin==='https://www.google.com')source='google';
+  else if(origin==='https://www.bing.com')source='bing';
+  else return;
+  name='team_pdf_referral';
+ }
  const a=document.getElementById('mp-buy');
  const u=new URL(a.href);
- u.searchParams.set('utm_source','pinterest');
- u.searchParams.set('utm_campaign',campaign);
+ u.searchParams.set('utm_source',source);
+ u.searchParams.set('utm_campaign',name);
  a.href=u.href;
 })();
 </script>
