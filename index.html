@@ -68,6 +68,19 @@ el('printwk').onclick=()=>window.print();update()
 <p>For a team, paste the five columns with short anonymous IDs into the offline pack. Resolve flagged shifts first, then save one ZIP with a PDF for each employee. Requires Microsoft Edge on Windows.</p>
 <a id="mp-buy" style="display:inline-block;background:#185349;color:white;padding:12px 16px;border-radius:7px;text-decoration:none" href="https://macouinea.gumroad.com/l/minute-proof-team-pdf?utm_source=minuteproof&amp;utm_medium=calculator&amp;utm_campaign=team_pdf" target="_blank" rel="noopener noreferrer">View Team PDF Pack · CHF 9 once</a>
 </aside>
+<script>
+(()=>{
+ const q=new URLSearchParams(location.search);
+ const single=k=>q.getAll(k).length===1?q.get(k):null;
+ const campaign=single('utm_campaign');
+ if(single('utm_source')!=='pinterest'||single('utm_medium')!=='organic'||!['night_shift','lunch_decimal'].includes(campaign))return;
+ const a=document.getElementById('mp-buy');
+ const u=new URL(a.href);
+ u.searchParams.set('utm_source','pinterest');
+ u.searchParams.set('utm_campaign',campaign);
+ a.href=u.href;
+})();
+</script>
 <p>Examples are read-only. Your draft stays in this tab while you compare examples. Keep a separate copy of your original. Review each flagged line against the source before editing. No rows are automatically deleted.</p>
 </div>
 <script>
