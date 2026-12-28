@@ -62,7 +62,12 @@ el('printwk').onclick=()=>window.print();update()
 <div id="mphelp">Employee, Date, Start, End, Break (minutes). Up to 1,000 shifts.</div>
 <button type="button" id="mpclear">Start with my rows</button><button type="button" class="alt" id="mpdemo">Show example</button><button type="button" class="alt" id="mpfix">Show corrected example</button>
 <div id="mpout" aria-live="polite"></div>
-<p><a href="https://github.com/macouinea-web/team-time-card-calculator#how-do-i-save-a-separate-pdf-for-each-employee" target="_blank" rel="noopener noreferrer">How to save separate PDF timesheets per employee</a> · Guide to free printing and optional paid batch export.</p>
+<aside id="mp-export" aria-label="Timesheet export options" style="padding:18px;background:#ecf4ee;border-left:4px solid #185349;margin:20px 0">
+<strong>Need a separate PDF for each person?</strong>
+<p>One person? <a href="#wk">Print a weekly card for free</a>.</p>
+<p>For a team, paste the five columns with short anonymous IDs into the offline pack. Resolve flagged shifts first, then save one ZIP with a PDF for each employee. Requires Microsoft Edge on Windows.</p>
+<a id="mp-buy" style="display:inline-block;background:#185349;color:white;padding:12px 16px;border-radius:7px;text-decoration:none" href="https://macouinea.gumroad.com/l/minute-proof-team-pdf?utm_source=minuteproof&amp;utm_medium=calculator&amp;utm_campaign=team_pdf" target="_blank" rel="noopener noreferrer">View Team PDF Pack · CHF 9 once</a>
+</aside>
 <p>Examples are read-only. Your draft stays in this tab while you compare examples. Keep a separate copy of your original. Review each flagged line against the source before editing. No rows are automatically deleted.</p>
 </div>
 <script>
