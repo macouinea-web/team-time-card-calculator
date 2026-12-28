@@ -1,9 +1,58 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Paste team time cards from Excel. Find duplicate shifts, overnight overlaps and invalid breaks. Total only employees with no flagged shifts, in your browser."><title>Free Time Card Calculator for Multiple Employees | Minute Proof</title><style>body{margin:0 auto;max-width:850px;background:white}#minuteproof{margin:auto}</style><meta name="google-site-verification" content="3_D2XdFjpqY3fmp82tOMahCw9frtIIJz6N4qrKD0nxI" /><link rel="canonical" href="https://macouinea-web.github.io/team-time-card-calculator/"></head><body><main><div id="minuteproof">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Calculate weekly hours with breaks, print a PDF or paste team time cards from Excel. Find duplicate shifts, overnight overlaps and invalid breaks. Total only employees with no flagged shifts, in your browser."><title>Free Weekly Time Card Calculator with Breaks & Team Import | Minute Proof</title><style>body{margin:0 auto;max-width:850px;background:white}#minuteproof{margin:auto}</style><meta name="google-site-verification" content="3_D2XdFjpqY3fmp82tOMahCw9frtIIJz6N4qrKD0nxI" /><link rel="canonical" href="https://macouinea-web.github.io/team-time-card-calculator/"></head><body><main><div id="minuteproof">
 <style>
 #minuteproof{font:16px/1.52 system-ui,sans-serif;color:#122e3a;background:#f6f5ef;padding:clamp(12px,4%,36px);overflow-wrap:anywhere;text-align:left}#minuteproof *{box-sizing:border-box}#minuteproof h1{font:normal clamp(30px,5vw,49px)/1.1 Georgia;color:#122e3a;letter-spacing:-.03em;margin:.35em 0}#minuteproof p{margin:12px 0}#minuteproof small{font:700 12px/1.45 system-ui;letter-spacing:.11em;color:#246056}#minuteproof textarea{font:15px/1.6 Consolas,monospace;display:block;padding:12px;border:1px solid #93aaa6;border-radius:6px;width:100%;background:white;color:#122e3a;white-space:pre;overflow:auto;min-height:183px;margin:10px 0}#minuteproof button{display:inline-block;background:#185349;color:white;border:none;border-radius:5px;padding:12px;font:600 15px system-ui;margin:5px 5px 5px 0;cursor:pointer}#minuteproof .alt{color:#154b43;background:#dfeae5}#minuteproof .stat{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:18px;background:#122e3a;color:white;margin-top:15px;border-radius:6px}#minuteproof .stat strong{display:block;font:32px Georgia}#minuteproof .person{padding:15px 12px;border-bottom:1px solid #a6bab6;background:#fff}#minuteproof .warn{background:#fef0dd;color:#703302}#minuteproof .person b{display:block}#minuteproof details{margin:15px 0}#minuteproof summary{cursor:pointer;font-weight:650}#minuteproof button:focus-visible{outline:3px solid #c37019;outline-offset:2px}
 </style>
-<small>MINUTE PROOF &nbsp; / &nbsp; TEAM HOURS</small>
-<h1>Time card calculator for teams</h1>
+<small>MINUTE PROOF &nbsp; / &nbsp; WEEKLY HOURS</small>
+<h1>Time card calculator</h1>
+<style>
+#wk{padding:clamp(10px,3vw,25px);background:#122e3a;color:#fff;border-radius:12px;margin:16px 0;font-variant-numeric:tabular-nums}
+#wk .grid{display:grid;grid-template-columns:1fr 1.65fr 1.65fr 1.15fr 1.4fr;align-items:center;gap:5px;padding:7px 0;border-bottom:1px solid #39535b;font-size:clamp(12px,2vw,16px)}
+#wk input{min-width:0;width:100%;padding:9px 2px;font:16px system-ui;color:#122e3a;background:#fff;border:0;border-radius:4px;text-align:center}
+#wk output{text-align:right}#wk .issue{color:#ffcf8a;font-size:14px}#wk strong{font:32px Georgia;display:block}
+#wk button:disabled{opacity:.55;cursor:default}
+#minuteproof a{color:#185349;font-weight:650}
+@media print{main>:not(#minuteproof),#minuteproof>:not(#wk){display:none!important}#wk:before{content:"Weekly time card     /     Week of __________________";font:24px Georgia}#wk,#wk *{visibility:visible;color:#000!important}#wk{position:static;background:white}#wk button{display:none}}
+</style>
+<p>Enter one shift per day in 24-hour time. Working with a spreadsheet? <a href="#teams">Check multiple employees</a>.</p>
+<section id="wk" aria-label="Weekly time card">
+<div class="grid"><b>Day</b><b>Start</b><b>End</b><b>Break<br>min</b><b style="text-align:right">Worked</b></div>
+<div id="days"></div>
+<p aria-live="polite" id="total"></p>
+<button disabled id="printwk" class="alt">Print / Save PDF</button>
+<button id="repeatwk" disabled>Copy Mon to empty weekdays</button>
+<p>Use 09:00 or 0900. A blank break counts as zero. An earlier end falls on the next day (+1). Hours use local clock time without daylight saving adjustments.</p>
+</section>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const fmt=t=>Math.floor(t/60)+'h '+String(t%60).padStart(2,'0')+'m';
+const parse=x=>{let m=/^([01]?\d|2[0-3]):?([0-5]\d)$/.exec(x);return m?60*m[1]+Number(m[2]):-1};
+const rows=days.map(d=>{
+let div=document.createElement('div');div.innerHTML='<div class="grid"><b>'+d+'</b>'+['Start','End','Break minutes'].map((x,i)=>'<input inputmode="numeric" autocomplete="off" placeholder="'+(i===2?'0':'–')+'" aria-label="'+d+' '+x+'">').join('')+'<output></output></div><div class="issue"></div>';
+el('days').append(div);return [...div.querySelectorAll('input,output,.issue')]
+});
+const empty=r=>!r.slice(0,3).some(x=>x.value.trim());
+function update(){
+let sum=0,last=0,bad=false;
+rows.forEach((r,i)=>{
+let [a,b,c,out,note]=r;out.textContent='–';note.textContent='';
+if(empty(r))return;
+let s=parse(a.value.trim()),e=parse(b.value.trim()),rest=c.value.trim(),duration=(e-s+1440)%1440;
+let err=s<0||e<0?'Enter both times, e.g. 09:00 and 17:30.':!duration?'Start and end must differ.':!/^\d*$/.test(rest)||Number(rest)>=duration?'Break must be 0 to '+(duration-1)+' minutes.':i*1440+s<last?'Overlaps the previous night by '+(last-i*1440-s)+' min.':'';
+if(err){note.textContent=days[i]+' — '+err;bad=true;return}
+last=i*1440+s+duration;sum+=duration-Number(rest);out.textContent=fmt(duration-rest)+(s>e?' +1':'')
+});
+el('total').innerHTML=bad?'Check the highlighted shifts before totaling.':'Weekly total<strong>'+fmt(sum)+'</strong>'+(sum/60).toFixed(2)+' decimal hours';
+el('printwk').disabled=bad||!sum;
+el('repeatwk').disabled=empty(rows[0])||!!rows[0][4].textContent||!rows.slice(1,5).some(empty)
+}
+el('days').oninput=update;
+el('repeatwk').onclick=()=>{for(let r of rows.slice(1,5))if(empty(r))for(let j=0;j<3;j++)r[j].value=rows[0][j].value;update()};
+el('printwk').onclick=()=>window.print();update()
+})();
+</script>
+<h2 id="teams">Time cards for multiple employees</h2>
+
 <p>Paste shifts from a spreadsheet. Find duplicate rows, overnight overlaps and impossible breaks before adding up time. Anyone with a conflict stays out of the subtotal until you fix their rows.</p>
 <details><summary>Spreadsheet format and limits</summary>
 <p>Use the five headers shown below. Paste tab-separated cells or simple comma-separated text without quotes. Use an anonymous ID per person, dates as YYYY-MM-DD, 24-hour HH:MM and unpaid breaks in whole minutes. IDs are case-sensitive. Keep leading zeros. Do not paste names or private payroll data.</p>
