@@ -62,6 +62,7 @@ el('printwk').onclick=()=>window.print();update()
 <div id="mphelp">Employee, Date, Start, End, Break (minutes). Up to 1,000 shifts.</div>
 <button type="button" id="mpclear">Start with my rows</button><button type="button" class="alt" id="mpdemo">Show example</button><button type="button" class="alt" id="mpfix">Show corrected example</button>
 <div id="mpout" aria-live="polite"></div>
+<p><a href="https://github.com/macouinea-web/team-time-card-calculator#how-do-i-save-a-separate-pdf-for-each-employee" target="_blank" rel="noopener noreferrer">How to save separate PDF timesheets per employee</a> · Guide to free printing and optional paid batch export.</p>
 <p>Examples are read-only. Your draft stays in this tab while you compare examples. Keep a separate copy of your original. Review each flagged line against the source before editing. No rows are automatically deleted.</p>
 </div>
 <script>
@@ -144,4 +145,4 @@ q('demo').onclick=()=>swap(demo);q('fix').onclick=()=>swap(fixed);input.oninput=
 <h2>Why is the first total only 2 hours and 30 minutes?</h2>
 <p>In the example, the same overnight shift appears twice. The next shift also starts half an hour before that night shift ends. Simply adding A1’s entries gives 17 hours and 30 minutes. Subtracting every flagged overlap would count some minutes twice. The calculator sets that person aside instead.</p>
 <p>In the corrected example, the original records confirm one night shift with a 30-minute break and a second shift starting at 06:00. That makes 9 hours and 30 minutes for A1. A2 worked independently during some of the same hours. A3’s corrected break was 15 minutes. The three totals add up to 12 hours and 45 minutes.</p>
-<h2>Need an export?</h2><p>What should a correction log show? <a href="https://github.com/macouinea-web/team-time-card-calculator/issues/new" target="_blank" rel="noopener noreferrer">Suggest a column on GitHub</a>. Issues are public. Use invented examples only.</p></div></main></body></html>
+<h2>Can I print a single week?</h2><p>Enter one person’s hours at the top of this page. Select Print / Save PDF and choose your printer or PDF destination. Printing one card is free. The spreadsheet checker below the weekly form reviews conflicts and totals only.</p><h2>Need a correction log?</h2><p> <a href="https://github.com/macouinea-web/team-time-card-calculator/issues/new" target="_blank" rel="noopener noreferrer">Suggest a column on GitHub</a>. Issues are public. Use invented examples only.</p></div></main></body></html>
